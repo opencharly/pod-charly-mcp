@@ -32,7 +32,7 @@ charly-mcp:
         candy:
             # the charly meta-candy, now its own repo (candy de-submodule cutover).
             # layer-charly carries the deterministic charly version pin; keep it at its latest merged tag.
-            - '@github.com/opencharly/layer-charly:v2026.336.1912'
+            - '@github.com/opencharly/layer-charly:v2026.338.0751'
             - '@github.com/opencharly/layer-supervisord:v2026.314.0710'
         provide:
             endpoint:
