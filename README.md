@@ -67,8 +67,7 @@ verbatim under `network: host`).
 
 - `charly.yml` — the `charly-mcp` candy entity (description, `bake_plugin`,
   `candy`, port, `mcp_provide`, volume, service, plan) plus its `skill:` entity.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-CalVer history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
