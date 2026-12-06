@@ -32,10 +32,11 @@ charly-mcp:
         candy:
             # the charly meta-candy, now its own repo (candy de-submodule cutover).
             # layer-charly carries the deterministic charly version pin; keep it at its latest merged tag.
-            - '@github.com/opencharly/layer-charly:v2026.330.1658'
+            - '@github.com/opencharly/layer-charly:v2026.338.0751'
             - '@github.com/opencharly/layer-supervisord:v2026.314.0710'
-        port:
-            - 18765
+        provide:
+            endpoint:
+                port-18765: {port: 18765}
         mcp_provide:
             - name: charly
               url: "http://{{.ContainerName}}:18765/mcp"
@@ -100,25 +101,25 @@ charly-mcp:
               mode: "0666"
               run_as: root
               content: |
-                  version: 2026.174.1100
-                  workspace:
-                      candy:
-                          version: 2026.174.1100
-                          description: >-
-                              Placeholder project. charly resolves a project from /workspace;
-                              without one the MCP server falls back to fetching opencharly/charly
-                              over the network. Bind-mount your own checkout over /workspace to
-                              replace this.
-                          plan:
-                              - run: mark the placeholder workspace
-                                id: ws-marker
-                                mkdir: /workspace/.charly-placeholder
-                                run_as: root
-                              - check: the placeholder marker exists
-                                id: ws-probe
-                                file:
-                                    file: /workspace/.charly-placeholder
-                                    filetype: directory
+                version: 2026.174.1100
+                workspace:
+                    candy:
+                        version: 2026.174.1100
+                        description: >-
+                            Placeholder project. charly resolves a project from /workspace;
+                            without one the MCP server falls back to fetching opencharly/charly
+                            over the network. Bind-mount your own checkout over /workspace to
+                            replace this.
+                        plan:
+                            - run: mark the placeholder workspace
+                              id: ws-marker
+                              mkdir: /workspace/.charly-placeholder
+                              run_as: root
+                            - check: the placeholder marker exists
+                              id: ws-probe
+                              file:
+                                  file: /workspace/.charly-placeholder
+                                  filetype: directory
             - run: restamp the placeholder to this image's own schema version
               id: workspace-placeholder-migrate
               command: HOME=${HOME:-/root} charly migrate -C /workspace
@@ -204,7 +205,6 @@ charly-mcp:
               exit_status: 0
               context:
                 - runtime
-
 charly-mcp-skill:
     skill:
         name: charly-mcp
