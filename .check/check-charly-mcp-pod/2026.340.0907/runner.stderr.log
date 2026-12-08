@@ -1,4 +1,0 @@
-Reloaded systemd user daemon
-[charly] the deploy entry for check-charly-mcp-pod is gone: its configuration goes with it (if there was one — this line prints whether or not it existed) (image tag, published port, devices, env). Re-create it with `charly config`, or pass --keep-deploy to keep the entry and only drop the instance.
-charly check run check-charly-mcp-pod: [image-build] START (charly box build; log: .check/check-charly-mcp-pod/2026.340.0907/image-build.log)
-charly check run check-charly-mcp-pod: [image-build] FAIL after 4.193s: exit 1: charly subcommand exited 1 (log: .check/check-charly-mcp-pod/2026.340.0907/image-build.log)

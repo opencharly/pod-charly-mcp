@@ -1,3 +1,0 @@
-plugin plugin-mcp: served from /home/atrawog/.cache/charly/plugin-build/views/plugin-mcp-c3cac0eb9f83d1d6 (build sha256:c45787a47822004c6936df486fd4c28a3e4b800844fca61721fe87185378874b); source /home/atrawog/.cache/charly/repos/github.com/opencharly/plugin-mcp@v2026.314.0714.view.ba49112c86e1aa90/candy/plugin-mcp
-charly: error: command "build": scoping generation to requested boxes: unknown box "charly-mcp"
-charly subcommand exited 1
