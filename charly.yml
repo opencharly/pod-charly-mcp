@@ -41,7 +41,7 @@ charly-mcp:
             - name: charly
               url: "http://{{.ContainerName}}:18765/mcp"
               transport: http
-        volume:
+        mount:
             # Project checkout bind-mounted from the host so build-mode MCP tools
             # (box.build, box.inspect, box.list.*) have access to charly.yml +
             # candy/. Deployers point this at their opencharly repo via
@@ -54,8 +54,9 @@ charly-mcp:
             # is `/workspace` — a neutral term that works whether the image runs as
             # root (HOME=/root) or uid 1000 (HOME=/home/user), and whether the
             # contents are an opencharly checkout or any other dev workspace.
-            - name: project
-              path: /workspace
+            project:
+                path: /workspace
+                lease: exclusive
         service:
             - name: charly-mcp
               # The MCP server defaults to 127.0.0.1 (loopback-only; P3). Inside the
